@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Purchentra - Smart Purchase Tracker with Deadline Reminders, Document Management, and Expense Reports">
+    <meta name="theme-color" content="#2563EB">
+    <title>Purchentra - Smart Purchase Tracker</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; line-height: 1.6; color: #1F2937; background: #F9FAFB; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        header { background: #fff; border-bottom: 1px solid #E5E7EB; position: sticky; top: 0; z-index: 100; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #1F2937; }
+        .logo-icon { width: 40px; height: 40px; background: #2563EB; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 18px; }
+        .logo-text { font-size: 20px; font-weight: 700; }
+        nav a { color: #4B5563; text-decoration: none; margin-left: 24px; font-weight: 500; transition: color 0.2s; }
+        nav a:hover { color: #2563EB; }
+        .hero { background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); color: white; padding: 80px 0; }
+        .hero-content { text-align: center; }
+        .hero h1 { font-size: 48px; font-weight: 800; margin-bottom: 16px; line-height: 1.1; }
+        .hero p { font-size: 20px; opacity: 0.9; max-width: 600px; margin: 0 auto 32px; }
+        .btn { display: inline-block; padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 16px; text-decoration: none; transition: all 0.2s; }
+        .btn-primary { background: white; color: #2563EB; }
+        .btn-primary:hover { background: #F3F4F6; transform: translateY(-2px); }
+        .btn-secondary { background: transparent; color: white; border: 2px solid white; }
+        .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+        .features { padding: 80px 0; background: #fff; }
+        .section-header { text-align: center; margin-bottom: 48px; }
+        .section-header h2 { font-size: 36px; font-weight: 700; color: #1F2937; margin-bottom: 12px; }
+        .section-header p { font-size: 18px; color: #6B7280; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .feature-card { background: #F9FAFB; border-radius: 16px; padding: 32px; border: 1px solid #E5E7EB; transition: all 0.2s; }
+        .feature-card:hover { border-color: #2563EB; box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.1); }
+        .feature-icon { width: 56px; height: 56px; background: #DBEAFE; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: #2563EB; font-size: 24px; }
+        .feature-card h3 { font-size: 20px; font-weight: 600; margin-bottom: 12px; color: #1F2937; }
+        .feature-card p { color: #6B7280; }
+        .about { padding: 80px 0; background: #F9FAFB; }
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+        .about-text h2 { font-size: 36px; font-weight: 700; margin-bottom: 20px; color: #1F2937; }
+        .about-text p { color: #4B5563; margin-bottom: 16px; font-size: 17px; }
+        .about-list { list-style: none; }
+        .about-list li { display: flex; align-items: center; gap: 12px; padding: 12px 0; color: #4B5563; }
+        .about-list li::before { content: "✓"; color: #10B981; font-weight: 700; }
+        .footer { background: #1F2937; color: white; padding: 48px 0 24px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-brand p { color: #9CA3AF; margin-top: 12px; }
+        .footer h4 { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; color: #D1D5DB; }
+        .footer ul { list-style: none; }
+        .footer li { margin-bottom: 10px; }
+        .footer a { color: #9CA3AF; text-decoration: none; transition: color 0.2s; }
+        .footer a:hover { color: #fff; }
+        .footer-bottom { border-top: 1px solid #374151; padding-top: 24px; display: flex; justify-content: space-between; align-items: center; color: #9CA3AF; font-size: 14px; }
+        .legal-links a { margin-left: 24px; color: #9CA3AF; text-decoration: none; }
+        .legal-links a:hover { color: #fff; }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .hero p { font-size: 18px; }
+            .about-content { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+            .footer-brand { grid-column: span 2; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <span class="logo-icon">P</span>
+                <span class="logo-text">Purchentra</span>
+            </a>
+            <nav>
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Track Purchases. Never Miss a Deadline.</h1>
+            <p>Purchentra helps you organize receipts, manage warranties, track deadlines, and generate expense reports — all in one secure app.</p>
+            <a href="https://play.google.com/store/apps/details?id=com.purchentra.app" class="btn btn-primary" target="_blank" rel="noopener">Download on Google Play</a>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Everything You Need to Stay Organized</h2>
+                <p>Powerful features designed for smart shoppers and professionals</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📷</div>
+                    <h3>Smart Receipt Scanning</h3>
+                    <p>Capture receipts with OCR. Automatically extract merchant, amount, date, and category. No manual entry needed.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⏰</div>
+                    <h3>Deadline Reminders</h3>
+                    <p>Set reminders for warranty expirations, return windows, subscription renewals, and claim deadlines. Get notified before it's too late.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>Document Management</h3>
+                    <p>Store warranties, invoices, manuals, and receipts securely. Attach multiple documents to any purchase.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Expense Reports</h3>
+                    <p>Generate PDF reports by category, date range, or tag. Export to Excel for tax filing or reimbursement claims.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Privacy First</h3>
+                    <p>Your data stays on your device. Optional cloud backup with end-to-end encryption. No tracking, no ads in your data.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌙</div>
+                    <h3>Beautiful Dark Mode</h3>
+                    <p>System-aware dark/light themes. Customizable currency, date formats, and reminder preferences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Built for People Who Value Their Purchases</h2>
+                    <p>Purchentra was created out of frustration with lost receipts, missed warranty claims, and scattered expense records.</p>
+                    <p>Whether you're a homeowner tracking appliance warranties, a freelancer managing business expenses, or someone who just wants to know where your money goes — Purchentra gives you a single, searchable home for every purchase.</p>
+                    <ul class="about-list">
+                        <li>Scan and digitize receipts instantly</li>
+                        <li>Never miss a return or warranty deadline</li>
+                        <li>Generate professional expense reports</li>
+                        <li>Keep documents organized and accessible</li>
+                        <li>Your data, your control — always</li>
+                    </ul>
+                </div>
+                <div>
+                    <img src="purchentra icon.png" alt="Purchentra App Preview" style="width: 100%; max-width: 400px; border-radius: 16px; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.15);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo" style="color: white;">
+                        <span class="logo-icon">P</span>
+                        <span class="logo-text">Purchentra</span>
+                    </div>
+                    <p>Smart purchase tracking for everyone. Organize receipts, track deadlines, and generate reports with ease.</p>
+                </div>
+                <div>
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="https://play.google.com/store/apps/details?id=com.purchentra.app" target="_blank" rel="noopener">Download</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="mailto:support@purchentra.app">Contact Us</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Purchentra. All rights reserved.</p>
+                <div class="legal-links">
+                    <a href="privacy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
